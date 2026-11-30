@@ -1,0 +1,19 @@
+﻿# Bicep compiled output
+*.json
+!bicepconfig.json
+!examples/**/parameters.json
+
+# Local parameters with secrets
+*.local.json
+*.parameters.local.json
+.env
+
+# IDEs
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS noise
+.DS_Store
+Thumbs.db
