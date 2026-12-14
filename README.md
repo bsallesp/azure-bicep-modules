@@ -6,6 +6,39 @@ Every module is built and linted in CI with `az bicep build` and `az bicep lint`
 
 ![validate](https://github.com/bsallesp/azure-bicep-modules/actions/workflows/validate.yml/badge.svg)
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph examples[examples/]
+        basic[basic<br/>one web app, public]
+        full[full<br/>all five modules, private networking]
+    end
+
+    subgraph modules[modules/]
+        app[app-service]
+        fn[functions]
+        sb[service-bus]
+        kv[key-vault]
+        sql[sql]
+        pe[private-endpoint<br/>shared, optional]
+    end
+
+    basic --> app
+    full --> app & fn & sb & kv & sql
+    app -. privateEndpointSubnetId .-> pe
+    fn -. premium only .-> pe
+    sb -. premium only .-> pe
+    kv -. privateEndpointSubnetId .-> pe
+    sql -. privateEndpointSubnetId .-> pe
+    pe -. optional .-> dns[(private DNS<br/>zone group)]
+```
+
+Every module is public by default; setting `privateEndpointSubnetId`
+wires the shared private-endpoint module and turns public access off
+where the resource supports it. CI builds and lints every `.bicep`
+file — no subscription needed to validate.
+
 ## Layout
 
 ```
@@ -189,3 +222,4 @@ CI runs both against every `.bicep` file in the repository.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
