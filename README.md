@@ -2,9 +2,7 @@
 
 Reusable, parameterized Bicep modules for the pieces I deploy most often: App Service, Functions, Service Bus, Key Vault and Azure SQL — each with an optional private endpoint.
 
-Every module is built and linted in CI with `az bicep build` and `az bicep lint`. No module requires a subscription to validate.
-
-![validate](https://github.com/bsallesp/azure-bicep-modules/actions/workflows/validate.yml/badge.svg)
+Every module can be built and linted locally with `az bicep build` and `az bicep lint`; no subscription is required. The workflow file is kept as an example, but GitHub Actions are currently disabled in this repository.
 
 ## Architecture
 
@@ -36,8 +34,7 @@ flowchart TB
 
 Every module is public by default; setting `privateEndpointSubnetId`
 wires the shared private-endpoint module and turns public access off
-where the resource supports it. CI builds and lints every `.bicep`
-file — no subscription needed to validate.
+where the resource supports it.
 
 ## Layout
 
@@ -212,12 +209,31 @@ Outputs: `id`, `name`, `privateIpAddress`.
 
 ## Validation
 
-```bash
-az bicep build --file modules/sql/main.bicep
-az bicep lint  --file modules/sql/main.bicep
+Run the checks against every Bicep file without an Azure subscription.
+
+PowerShell:
+
+```powershell
+$files = Get-ChildItem -Recurse -Filter *.bicep
+foreach ($file in $files) {
+  az bicep build --file $file.FullName --stdout | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "Build failed: $($file.FullName)" }
+  az bicep lint --file $file.FullName
+  if ($LASTEXITCODE -ne 0) { throw "Lint failed: $($file.FullName)" }
+}
 ```
 
-CI runs both against every `.bicep` file in the repository.
+Bash:
+
+```bash
+set -euo pipefail
+while IFS= read -r -d '' file; do
+  az bicep build --file "$file" --stdout >/dev/null
+  az bicep lint --file "$file"
+done < <(find . -name '*.bicep' -not -path './.git/*' -print0)
+```
+
+The GitHub Actions workflow contains the same checks, but Actions are currently disabled in this repository.
 
 ## License
 
