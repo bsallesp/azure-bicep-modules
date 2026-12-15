@@ -20,7 +20,7 @@ param dnsZoneId string = ''
 @description('Tags applied to the private endpoint.')
 param tags object = {}
 
-resource endpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource endpoint 'Microsoft.Network/privateEndpoints@2026-03-01' = {
   name: name
   location: location
   tags: tags
@@ -40,7 +40,7 @@ resource endpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
   }
 }
 
-resource dnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = if (!empty(dnsZoneId)) {
+resource dnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2026-03-01' = if (!empty(dnsZoneId)) {
   parent: endpoint
   name: 'default'
   properties: {

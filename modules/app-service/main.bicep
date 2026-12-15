@@ -40,7 +40,7 @@ param privateDnsZoneId string = ''
 @description('Tags applied to every resource.')
 param tags object = {}
 
-resource plan 'Microsoft.Web/serverfarms@2022-09-01' = {
+resource plan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: planName
   location: location
   tags: tags
@@ -55,7 +55,7 @@ resource plan 'Microsoft.Web/serverfarms@2022-09-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites@2022-09-01' = {
+resource site 'Microsoft.Web/sites@2025-03-01' = {
   name: name
   location: location
   tags: tags
@@ -79,7 +79,7 @@ resource site 'Microsoft.Web/sites@2022-09-01' = {
   }
 }
 
-resource customDomainBinding 'Microsoft.Web/sites/hostNameBindings@2022-09-01' = if (!empty(customDomain)) {
+resource customDomainBinding 'Microsoft.Web/sites/hostNameBindings@2025-03-01' = if (!empty(customDomain)) {
   parent: site
   name: customDomain
   properties: {

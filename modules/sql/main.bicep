@@ -59,7 +59,7 @@ param tags object = {}
 var isServerless = skuName == 'GP_S_Gen5'
 var isDtu = skuName == 'Basic' || skuName == 'S0' || skuName == 'S1'
 
-resource server 'Microsoft.Sql/servers@2023-08-01-preview' = {
+resource server 'Microsoft.Sql/servers@2025-08-01-preview' = {
   name: name
   location: location
   tags: tags
@@ -72,7 +72,7 @@ resource server 'Microsoft.Sql/servers@2023-08-01-preview' = {
   }
 }
 
-resource database 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
+resource database 'Microsoft.Sql/servers/databases@2025-08-01-preview' = {
   parent: server
   name: databaseName
   location: location
@@ -97,7 +97,7 @@ resource database 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
   }
 }
 
-resource allowAzureServices 'Microsoft.Sql/servers/firewallRules@2023-08-01-preview' = if (empty(privateEndpointSubnetId)) {
+resource allowAzureServices 'Microsoft.Sql/servers/firewallRules@2025-08-01-preview' = if (empty(privateEndpointSubnetId)) {
   parent: server
   name: 'AllowAllWindowsAzureIps'
   properties: {
@@ -106,7 +106,7 @@ resource allowAzureServices 'Microsoft.Sql/servers/firewallRules@2023-08-01-prev
   }
 }
 
-resource customFirewallRules 'Microsoft.Sql/servers/firewallRules@2023-08-01-preview' = [
+resource customFirewallRules 'Microsoft.Sql/servers/firewallRules@2025-08-01-preview' = [
   for rule in firewallRules: {
     parent: server
     name: rule.name

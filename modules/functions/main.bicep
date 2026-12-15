@@ -37,7 +37,7 @@ param tags object = {}
 
 var isConsumption = hostingModel == 'consumption'
 
-resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+resource storage 'Microsoft.Storage/storageAccounts@2026-09-01' = {
   name: storageAccountName
   location: location
   tags: tags
@@ -71,7 +71,7 @@ var telemetrySettings = !empty(applicationInsightsConnectionString)
 
 var userSettings = [for key in items(appSettings): { name: key.key, value: key.value }]
 
-resource plan 'Microsoft.Web/serverfarms@2022-09-01' = {
+resource plan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: 'plan-${name}'
   location: location
   tags: tags
@@ -90,7 +90,7 @@ resource plan 'Microsoft.Web/serverfarms@2022-09-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites@2022-09-01' = {
+resource site 'Microsoft.Web/sites@2025-03-01' = {
   name: name
   location: location
   tags: tags
