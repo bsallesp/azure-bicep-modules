@@ -39,7 +39,7 @@ param tags object = {}
 
 var publicAccess = publicNetworkAccess == 'Enabled'
 
-resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+resource vault 'Microsoft.KeyVault/vaults@2026-02-01' = {
   name: name
   location: location
   tags: tags

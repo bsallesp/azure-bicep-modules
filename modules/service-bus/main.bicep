@@ -35,7 +35,7 @@ param tags object = {}
 
 var isPremium = skuName == 'Premium'
 
-resource busNamespace 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
+resource busNamespace 'Microsoft.ServiceBus/namespaces@2026-01-01' = {
   name: name
   location: location
   tags: tags
@@ -51,7 +51,7 @@ resource busNamespace 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
   }
 }
 
-resource queueResources 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview' = [
+resource queueResources 'Microsoft.ServiceBus/namespaces/queues@2026-01-01' = [
   for queue in queues: {
     parent: busNamespace
     name: queue.name
@@ -65,7 +65,7 @@ resource queueResources 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-previ
   }
 ]
 
-resource topicResources 'Microsoft.ServiceBus/namespaces/topics@2022-10-01-preview' = [
+resource topicResources 'Microsoft.ServiceBus/namespaces/topics@2026-01-01' = [
   for topic in topics: {
     parent: busNamespace
     name: topic.name
